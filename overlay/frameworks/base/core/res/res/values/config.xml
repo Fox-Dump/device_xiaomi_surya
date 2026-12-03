@@ -543,8 +543,16 @@
         <item>0</item> <!-- COLOR_MODE_DEFAULT    -->
     </integer-array>
 
-    <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash. -->
-    <bool name="config_zramWriteback">true</bool>
+    <!-- surya's kernel is built without CONFIG_ZRAM_WRITEBACK, so the framework
+         must not try to move idle zram pages back to flash. -->
+    <bool name="config_zramWriteback">false</bool>
+
+    <!-- Keep apps that do long-running background transfers from being frozen
+         while they are cached. Chrome uses a background process for downloads
+         and freezing it makes downloads stop when the user switches apps. -->
+    <string-array name="config_defaultCachedAppFreezerExemptionPkgs" translatable="false">
+        <item>com.android.chrome</item>
+    </string-array>
 
     <!-- Whether WM DisplayContent supports high performance transitions
          (lower-end devices may want to disable) -->

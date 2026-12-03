@@ -30,3 +30,20 @@ ro.recovery.ui.margin_height=48
 
 # WiFi
 wifi.interface=wlan0
+
+# Memory / lmkd
+# The kernel is built without the lowmemorykiller driver, so lmkd handles
+# process killing in userspace using PSI. Make it account for zram swap and
+# page cache before killing cached apps, and react to longer stalls only.
+ro.lmk.swap_compression_ratio=2
+ro.lmk.swap_compression_ratio_div=1
+ro.lmk.relaxed_available_memory=true
+ro.lmk.psi_partial_stall_ms=140
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=150
+ro.lmk.thrashing_limit_decay=15
+ro.lmk.swap_free_low_percentage=5
+# Only kill real cached apps on the low-memory path; do not touch the
+# previous app (adj 700) or background services (adj 800) unless pressure
+# actually escalates.
+ro.lmk.lowmem_min_oom_score=900
